@@ -14,6 +14,16 @@ def account_deposit_request(create_account):
 
 
 @pytest.fixture
+def deposit_request_low_amount(create_account):
+    constraints = {
+        "amount": {"min": 1, "max": 999}
+    }
+    deposit_request = RandomModelGenerator.generate(AccountDepositRequest, constraints=constraints)
+    deposit_request.accountId = create_account.id
+    return deposit_request
+
+
+@pytest.fixture
 def account_transfer_request(funded_from_account, to_account):
     max_amount = min(funded_from_account.balance, 10000)
     constraints = {
